@@ -1,17 +1,15 @@
+import { TetsuColors } from '@/constants/TetsuTheme';
 import { Link, Stack } from 'expo-router';
-import { StyleSheet } from 'react-native';
-
-import { Text, View } from '@/components/Themed';
+import { StyleSheet, Text, View } from 'react-native';
 
 export default function NotFoundScreen() {
   return (
     <>
-      <Stack.Screen options={{ title: 'Oops!' }} />
+      <Stack.Screen options={{ title: '404' }} />
       <View style={styles.container}>
-        <Text style={styles.title}>This screen doesn't exist.</Text>
-
+        <Text style={styles.title}>SETOR NÃO ENCONTRADO</Text>
         <Link href="/" style={styles.link}>
-          <Text style={styles.linkText}>Go to home screen!</Text>
+          <Text style={styles.linkText}>RETORNAR À BASE</Text>
         </Link>
       </View>
     </>
@@ -19,22 +17,8 @@ export default function NotFoundScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 20,
-  },
-  title: {
-    fontSize: 20,
-    fontWeight: 'bold',
-  },
-  link: {
-    marginTop: 15,
-    paddingVertical: 15,
-  },
-  linkText: {
-    fontSize: 14,
-    color: '#2e78b7',
-  },
+  container: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: TetsuColors.bg, padding: 20 },
+  title: { fontSize: 20, fontWeight: '800', color: TetsuColors.text },
+  link: { marginTop: 16, paddingVertical: 12, paddingHorizontal: 20, backgroundColor: TetsuColors.accent },
+  linkText: { fontSize: 13, fontWeight: '900', color: TetsuColors.bg },
 });
