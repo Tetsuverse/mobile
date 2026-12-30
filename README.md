@@ -1,9 +1,5 @@
 # TETSUVERSE MOBILE — Official Companion App (Android & iOS)
 
-[![Mobile CI Quality Gate](https://github.com)](https://github.com)
-[![Expo SDK](https://shields.io)](https://expo.dev)
-[![Web Portal](https://shields.io)](https://vercel.app)
-
 Aplicativo mobile oficial (Companion App) da publisher **Tetsuverse** (*Tetsu* / 鉄 = ferro, metal forjado). Construído para oferecer aos jogadores acesso nativo ao catálogo da publisher (**Bestial**), ao manifesto técnico *Engine First* e à gestão sincronizada da identidade única **Tetsu ID** diretamente pelo smartphone.
 
 ---
@@ -58,5 +54,4 @@ Aplicativo mobile oficial (Companion App) da publisher **Tetsuverse** (*Tetsu* /
 
 
 ## Download & Demonstração Ao Vivo
-*   **[Baixar APK Android (EAS Build)] https://expo.dev/accounts/tetsuverse/projects/tetsuverse-mobile/builds/a9befa11-4f8a-4c3d-86f6-d1fa884af0b7** — Instalador direto para dispositivos Android.
 *   **[Acessar Portal Web](https://site-omega-seven-15.vercel.app/)** — Versão web conectada ao mesmo ecossistema `Tetsu ID`.
