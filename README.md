@@ -54,5 +54,5 @@ Aplicativo mobile oficial (Companion App) da publisher **Tetsuverse** (*Tetsu* /
 
 
 ## Download & Demonstração Ao Vivo
-*[Baixar APK Android (GitHub Releases v1.0.0)]([https://github.com](https://expo.dev/accounts/tetsuverses-team/projects/tetsuverse/builds/c7365430-981c-49df-a939-6dcc55c77109))** — Instalador direto para dispositivos Android.
+*[Baixar APK Android (GitHub Releases v1.0.0)](https://expo.dev/accounts/tetsuverses-team/projects/tetsuverse/builds/c7365430-981c-49df-a939-6dcc55c77109)** — Instalador direto para dispositivos Android.
 *   **[Acessar Portal Web](https://site-omega-seven-15.vercel.app/)** — Versão web conectada ao mesmo ecossistema `Tetsu ID`.
