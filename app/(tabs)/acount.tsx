@@ -1,7 +1,8 @@
 import { TetsuColors } from '@/constants/TetsuTheme';
 import { supabase } from '@/lib/supabase';
 import type { LinkedAccount, LinkedProvider, UserProfile } from '@/types/database';
-import { Link2, LogOut, Trash2, User } from 'lucide-react-native';
+import * as ImagePicker from 'expo-image-picker';
+import { Camera, Link2, LogOut, Trash2, User } from 'lucide-react-native';
 import { useCallback, useEffect, useState } from 'react';
 import {
     ActivityIndicator,
@@ -26,6 +27,8 @@ export default function AccountScreen() {
 
     const [provider, setProvider] = useState<LinkedProvider>('tcg_game');
     const [externalId, setExternalId] = useState('');
+
+    const [uploadingAvatar, setUploadingAvatar] = useState(false);
 
     const loadAccountData = useCallback(async () => {
         const { data: { user } } = await supabase.auth.getUser();
@@ -134,6 +137,64 @@ export default function AccountScreen() {
         setLinks([]);
     };
 
+    const handlePickAndUploadAvatar = async () => {
+        if (!profile) return;
+
+        const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
+        if (!permission.granted) {
+            Alert.alert('Permissão necessária', 'Libere o acesso à galeria para trocar seu avatar.');
+            return;
+        }
+
+        const result = await ImagePicker.launchImageLibraryAsync({
+            mediaTypes: ['images'],
+            allowsEditing: true,
+            aspect: [1, 1],
+            quality: 0.85,
+        });
+
+        if (result.canceled || !result.assets[0]) return;
+
+        try {
+            setUploadingAvatar(true);
+            const asset = result.assets[0];
+            const response = await fetch(asset.uri);
+            const arrayBuffer = await response.arrayBuffer();
+
+            const filePath = `${profile.id}/avatar-${Date.now()}.jpg`;
+
+            const { error: uploadError } = await supabase.storage
+                .from('avatars')
+                .upload(filePath, arrayBuffer, {
+                    contentType: asset.mimeType ?? 'image/jpeg',
+                    upsert: true,
+                });
+
+            if (uploadError) {
+                Alert.alert('Erro no Upload', uploadError.message);
+                return;
+            }
+
+            const { data: publicUrlData } = supabase.storage
+                .from('avatars')
+                .getPublicUrl(filePath);
+
+            const newAvatarUrl = publicUrlData.publicUrl;
+
+            const { error: updateError } = await supabase
+                .from('profiles')
+                .update({ avatar_url: newAvatarUrl })
+                .eq('id', profile.id);
+
+            if (!updateError) {
+                setProfile((prev) => (prev ? { ...prev, avatar_url: newAvatarUrl } : null));
+                await supabase.auth.refreshSession();
+            }
+        } finally {
+            setUploadingAvatar(false);
+        }
+    };
+
     if (loading) {
         return (
             <View style={[styles.container, styles.centered]}>
@@ -194,7 +255,42 @@ export default function AccountScreen() {
             <View style={[styles.card, styles.profileCard]}>
                 <View style={styles.profileRow}>
                     {profile.avatar_url ? (
-                        <Image source={{ uri: profile.avatar_url }} style={styles.avatar} />
+                        <TouchableOpacity
+                            activeOpacity={0.8}
+                            onPress={handlePickAndUploadAvatar}
+                            disabled={uploadingAvatar}
+                            style={{ position: 'relative' }}
+                        >
+                            {profile.avatar_url ? (
+                                <Image source={{ uri: profile.avatar_url }} style={styles.avatar} />
+                            ) : (
+                                <View style={styles.avatarPlaceholder}>
+                                    <User color={TetsuColors.muted} size={28} />
+                                </View>
+                            )}
+
+                            <View
+                                style={{
+                                    position: 'absolute',
+                                    bottom: 0,
+                                    right: 0,
+                                    backgroundColor: TetsuColors.accent,
+                                    width: 24,
+                                    height: 24,
+                                    borderRadius: 12,
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    borderWidth: 2,
+                                    borderColor: TetsuColors.surface,
+                                }}
+                            >
+                                {uploadingAvatar ? (
+                                    <ActivityIndicator size="small" color={TetsuColors.bg} />
+                                ) : (
+                                    <Camera color={TetsuColors.bg} size={13} />
+                                )}
+                            </View>
+                        </TouchableOpacity>
                     ) : (
                         <View style={styles.avatarPlaceholder}>
                             <User color={TetsuColors.muted} size={28} />

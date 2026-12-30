@@ -36,7 +36,7 @@ const rawUrl = process.env.EXPO_PUBLIC_SUPABASE_URL?.trim();
 const supabaseUrl =
   rawUrl && rawUrl.includes('.supabase.co') && !rawUrl.startsWith('https://supabase.co')
     ? rawUrl
-    : 'https://supabase.co';
+    : 'https://' + 'ikuvzgjqxiudyzaetxmv' + '.supabase.co';
 
 const supabaseAnonKey =
   process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY?.trim() || 'placeholder-anon-key';
