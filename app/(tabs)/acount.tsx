@@ -2,7 +2,7 @@ import { TetsuColors } from '@/constants/TetsuTheme';
 import { supabase } from '@/lib/supabase';
 import type { LinkedAccount, LinkedProvider, UserProfile } from '@/types/database';
 import * as ImagePicker from 'expo-image-picker';
-import { Link2, LogOut, Trash2, User } from 'lucide-react-native';
+import { Camera, Link2, LogOut, Trash2, User } from 'lucide-react-native';
 import { useCallback, useEffect, useState } from 'react';
 import {
     ActivityIndicator,
@@ -255,7 +255,42 @@ export default function AccountScreen() {
             <View style={[styles.card, styles.profileCard]}>
                 <View style={styles.profileRow}>
                     {profile.avatar_url ? (
-                        <Image source={{ uri: profile.avatar_url }} style={styles.avatar} />
+                        <TouchableOpacity
+                            activeOpacity={0.8}
+                            onPress={handlePickAndUploadAvatar}
+                            disabled={uploadingAvatar}
+                            style={{ position: 'relative' }}
+                        >
+                            {profile.avatar_url ? (
+                                <Image source={{ uri: profile.avatar_url }} style={styles.avatar} />
+                            ) : (
+                                <View style={styles.avatarPlaceholder}>
+                                    <User color={TetsuColors.muted} size={28} />
+                                </View>
+                            )}
+
+                            <View
+                                style={{
+                                    position: 'absolute',
+                                    bottom: 0,
+                                    right: 0,
+                                    backgroundColor: TetsuColors.accent,
+                                    width: 24,
+                                    height: 24,
+                                    borderRadius: 12,
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    borderWidth: 2,
+                                    borderColor: TetsuColors.surface,
+                                }}
+                            >
+                                {uploadingAvatar ? (
+                                    <ActivityIndicator size="small" color={TetsuColors.bg} />
+                                ) : (
+                                    <Camera color={TetsuColors.bg} size={13} />
+                                )}
+                            </View>
+                        </TouchableOpacity>
                     ) : (
                         <View style={styles.avatarPlaceholder}>
                             <User color={TetsuColors.muted} size={28} />
