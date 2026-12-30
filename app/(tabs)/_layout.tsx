@@ -1,68 +1,54 @@
-import { Link, Tabs } from 'expo-router';
-import { SymbolView } from 'expo-symbols';
-import { Pressable } from 'react-native';
-
-import { useClientOnlyValue } from '@/components/useClientOnlyValue';
-import { useColorScheme } from '@/components/useColorScheme';
-import Colors from '@/constants/Colors';
+import { TetsuColors } from '@/constants/TetsuTheme';
+import { Tabs } from 'expo-router';
+import { Gamepad2, Shield, User } from 'lucide-react-native';
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme].tint,
-        // Disable the static render of the header on web
-        // to prevent a hydration error in React Navigation v6.
-        headerShown: useClientOnlyValue(false, true),
-      }}>
+        tabBarActiveTintColor: TetsuColors.accent,
+        tabBarInactiveTintColor: TetsuColors.muted,
+        tabBarStyle: {
+          backgroundColor: TetsuColors.surface,
+          borderTopColor: TetsuColors.border,
+          height: 64,
+          paddingBottom: 8,
+          paddingTop: 8,
+        },
+        headerStyle: {
+          backgroundColor: TetsuColors.bg,
+          borderBottomColor: TetsuColors.border,
+          borderBottomWidth: 1,
+        },
+        headerTintColor: TetsuColors.text,
+        headerTitleStyle: {
+          fontWeight: '800',
+          letterSpacing: 2,
+        },
+      }}
+    >
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Tab One',
-          tabBarIcon: ({ color }) => (
-            <SymbolView
-              name={{
-                ios: 'chevron.left.forwardslash.chevron.right',
-                android: 'code',
-                web: 'code',
-              }}
-              tintColor={color}
-              size={28}
-            />
-          ),
-          headerRight: () => (
-            <Link href="/modal" asChild>
-              <Pressable style={{ marginRight: 15 }}>
-                {({ pressed }) => (
-                  <SymbolView
-                    name={{ ios: 'info.circle', android: 'info', web: 'info' }}
-                    size={25}
-                    tintColor={Colors[colorScheme].text}
-                    style={{ opacity: pressed ? 0.5 : 1 }}
-                  />
-                )}
-              </Pressable>
-            </Link>
-          ),
+          title: 'UNIVERSO',
+          headerTitle: '鉄 TETSUVERSE',
+          tabBarIcon: ({ color, size }) => <Gamepad2 color={color} size={size} />,
         }}
       />
       <Tabs.Screen
         name="two"
         options={{
-          title: 'Tab Two',
-          tabBarIcon: ({ color }) => (
-            <SymbolView
-              name={{
-                ios: 'chevron.left.forwardslash.chevron.right',
-                android: 'code',
-                web: 'code',
-              }}
-              tintColor={color}
-              size={28}
-            />
-          ),
+          title: 'A PUBLISHER',
+          headerTitle: 'MANIFESTO // C# CORE',
+          tabBarIcon: ({ color, size }) => <Shield color={color} size={size} />,
+        }}
+      />
+      <Tabs.Screen
+        name="acount"
+        options={{
+          title: 'TETSU ID',
+          headerTitle: 'PORTAL TETSU ID',
+          tabBarIcon: ({ color, size }) => <User color={color} size={size} />,
         }}
       />
     </Tabs>
