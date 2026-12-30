@@ -32,8 +32,12 @@ const CrossPlatformStorage = {
   },
 };
 
+const rawUrl = process.env.EXPO_PUBLIC_SUPABASE_URL?.trim();
 const supabaseUrl =
-  process.env.EXPO_PUBLIC_SUPABASE_URL?.trim() || 'https://supabase.co';
+  rawUrl && rawUrl.includes('.supabase.co') && !rawUrl.startsWith('https://supabase.co')
+    ? rawUrl
+    : 'https://supabase.co';
+
 const supabaseAnonKey =
   process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY?.trim() || 'placeholder-anon-key';
 
